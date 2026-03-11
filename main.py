@@ -6,6 +6,7 @@ import urllib.request
 import logging
 from datetime import datetime
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, Column, String, Integer, Boolean, Text, DateTime, JSON
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -13,6 +14,14 @@ logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="API Auto-Tester")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Fetch secrets from Key Vault at startup
 KEY_VAULT_BASE = "https://keyvaultt.onrender.com"
