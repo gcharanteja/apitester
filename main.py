@@ -14,7 +14,7 @@ logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="API Auto-Tester")
-
+#opo
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
